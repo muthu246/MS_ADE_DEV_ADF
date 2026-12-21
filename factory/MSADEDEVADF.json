@@ -1,0 +1,16 @@
+{
+	"name": "MSADEDEVADF",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "1ede5dfa-b1f5-4ec6-b360-71119f516360",
+		"tenantId": "70619e44-fef7-47b9-9094-bb995ab3fd5e"
+	}
+}

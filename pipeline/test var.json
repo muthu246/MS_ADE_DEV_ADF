@@ -12,8 +12,8 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"variableName": "x",
-					"value": ""
+					"variableName": "z",
+					"value": "2"
 				}
 			},
 			{
@@ -35,7 +35,7 @@
 				"typeProperties": {
 					"variableName": "z",
 					"value": {
-						"value": "@add{int(variables('x')),\nint(variables('y')))}",
+						"value": "@{add(int(variables('x')),\nint(variables('y')))}",
 						"type": "Expression"
 					}
 				}
@@ -48,11 +48,11 @@
 			},
 			"y": {
 				"type": "String",
-				"defaultValue": "5"
+				"defaultValue": "10"
 			},
 			"z": {
 				"type": "String",
-				"defaultValue": "5"
+				"defaultValue": "7"
 			}
 		},
 		"annotations": []

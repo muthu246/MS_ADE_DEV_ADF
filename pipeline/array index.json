@@ -1,0 +1,17 @@
+{
+	"name": "array index",
+	"properties": {
+		"variables": {
+			"Marks": {
+				"type": "Array",
+				"defaultValue": [
+					10,
+					20,
+					30,
+					40
+				]
+			}
+		},
+		"annotations": []
+	}
+}

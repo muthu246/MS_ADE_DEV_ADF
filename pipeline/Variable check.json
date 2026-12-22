@@ -1,0 +1,60 @@
+{
+	"name": "Variable check",
+	"properties": {
+		"activities": [
+			{
+				"name": "varxchangin",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "varX",
+					"value": "15"
+				}
+			},
+			{
+				"name": "varZ",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "varxchangin",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "varZ",
+					"value": {
+						"value": "@{add(int(variables('varX')),int(variables('varY')))}",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"variables": {
+			"varX": {
+				"type": "String",
+				"defaultValue": "5"
+			},
+			"varY": {
+				"type": "String",
+				"defaultValue": "10"
+			},
+			"varZ": {
+				"type": "String",
+				"defaultValue": "2"
+			}
+		},
+		"annotations": []
+	}
+}

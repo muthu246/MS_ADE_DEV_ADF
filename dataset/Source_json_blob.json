@@ -19,8 +19,7 @@
 					"value": "@dataset().filename",
 					"type": "Expression"
 				},
-				"folderPath": "full-export/AWSDynamoDB/01797075991499-acf4e3e0",
-				"container": "raw"
+				"container": "destination"
 			}
 		},
 		"schema": {

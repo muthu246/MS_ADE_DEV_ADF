@@ -14,7 +14,7 @@
 				"typeProperties": {
 					"variableName": "ADF Marks",
 					"value": {
-						"value": "@[variables('Marks')[0]}",
+						"value": "@{variables('Marks')[0]}",
 						"type": "Expression"
 					}
 				}

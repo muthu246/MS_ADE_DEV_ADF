@@ -1,6 +1,25 @@
 {
 	"name": "array index",
 	"properties": {
+		"activities": [
+			{
+				"name": "Set variable1",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "ADF Marks",
+					"value": {
+						"value": "@[variables('Marks')[0]}",
+						"type": "Expression"
+					}
+				}
+			}
+		],
 		"variables": {
 			"Marks": {
 				"type": "Array",
@@ -10,6 +29,9 @@
 					30,
 					40
 				]
+			},
+			"ADF Marks": {
+				"type": "String"
 			}
 		},
 		"annotations": []

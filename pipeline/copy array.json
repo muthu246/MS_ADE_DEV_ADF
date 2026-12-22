@@ -1,5 +1,5 @@
 {
-	"name": "pipeline1",
+	"name": "copy array",
 	"properties": {
 		"activities": [
 			{
@@ -15,13 +15,57 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
+					"source": {
+						"type": "JsonSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "JsonReadSettings"
+						}
+					},
+					"sink": {
+						"type": "JsonSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings",
+							"copyBehavior": "PreserveHierarchy"
+						},
+						"formatSettings": {
+							"type": "JsonWriteSettings"
+						}
+					},
 					"enableStaging": false
-				}
+				},
+				"inputs": [
+					{
+						"referenceName": "Source_json_blob",
+						"type": "DatasetReference",
+						"parameters": {
+							"filename": {
+								"value": "@pipeline().parameters.filename_pl",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Target_DS_blob",
+						"type": "DatasetReference"
+					}
+				]
 			}
 		],
 		"parameters": {
 			"filename_pl": {
 				"type": "string"
+			}
+		},
+		"variables": {
+			"test": {
+				"type": "Array"
 			}
 		},
 		"annotations": []
